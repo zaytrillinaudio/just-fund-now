@@ -798,7 +798,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--mint);bo
 .summary-box p{color:var(--muted);font-size:.94rem;margin:0 0 14px}
 #summaryText{min-height:216px;font-family:"IBM Plex Mono",monospace;font-size:.86rem;line-height:1.65;background:rgba(3,10,16,.7)}
 .send-row{display:flex;flex-wrap:wrap;gap:11px;margin-top:15px}
-.send-row .btn{flex:1 1 160px}
+.send-row .btn{flex:1 1 160px;overflow-wrap:anywhere}
+#emailLink{flex-basis:100%}
 .copied{font-weight:800;color:var(--mint);font-size:.93rem;min-height:1.4em;margin-top:11px}
 
 /* ---------- footer / sticky ---------- */
@@ -869,17 +870,21 @@ footer a{color:#c8dadd}
     <div class="rv">
       <p class="kicker">Free Funding Stack Audit</p>
       <h2 class="sec">Request your audit.<br><span class="hl">Two minutes. No credit pull.</span></h2>
-      <p class="sec-lede" style="margin-bottom:0">Fill this in and we'll generate a ready-to-send summary. Send it by WhatsApp or copy it into any message — nothing is submitted or stored by this page.</p>
+      <p class="sec-lede" style="margin-bottom:0">Fill this in and we'll generate a ready-to-send summary. Send it by email to <a href="mailto:info@justfundnow.com?subject=Free%20Funding%20Stack%20Audit%20request" style="color:var(--mint);font-weight:800">info@justfundnow.com</a>, by WhatsApp, or copy it into any message — nothing is submitted or stored by this page.</p>
       <ol class="side-list">
         <li><span class="n">1</span><span><strong style="color:#fff">Tell us the basics</strong> — business, current financing, and what you're trying to accomplish.</span></li>
-        <li><span class="n">2</span><span><strong style="color:#fff">Send the summary</strong> — one tap opens WhatsApp to (305) 697-6679 with everything pre-filled.</span></li>
+        <li><span class="n">2</span><span><strong style="color:#fff">Send the summary</strong> — one tap opens an email to info@justfundnow.com (or WhatsApp to (305) 697-6679) with everything pre-filled.</span></li>
         <li><span class="n">3</span><span><strong style="color:#fff">Short fit call</strong> — we confirm qualification and timing, then start your stack map.</span></li>
       </ol>
       <a class="big-call" href="tel:+13056976679">
         <svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h4l2 5-3 2a13 13 0 005 5l2-3 5 2v4a2 2 0 01-2 2A17 17 0 013 6a2 2 0 012-2z" stroke="#23e6a7" stroke-width="2" stroke-linejoin="round"/></svg>
         <span><small>Prefer to talk first? Call or WhatsApp</small>(305) 697-6679</span>
       </a>
-      <p style="color:var(--faint);font-size:.86rem;margin-top:20px">Please don't send bank logins, full account numbers, or SSNs through this form or WhatsApp. If documents are needed later, we'll arrange a secure way to share them.</p>
+      <a class="big-call" href="mailto:info@justfundnow.com?subject=Free%20Funding%20Stack%20Audit%20request" style="margin-top:12px">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" stroke="#eebd5c" stroke-width="2"/><path d="M3 7l9 6 9-6" stroke="#eebd5c" stroke-width="2" stroke-linejoin="round"/></svg>
+        <span><small>Email your inquiry to</small>info@justfundnow.com</span>
+      </a>
+      <p style="color:var(--faint);font-size:.86rem;margin-top:20px">Please don't send bank logins, full account numbers, or SSNs through this form, email, or WhatsApp. If documents are needed later, we'll arrange a secure way to share them.</p>
     </div>
 
     <div class="form-card rv" style="--d:.1s">
@@ -888,7 +893,7 @@ footer a{color:#c8dadd}
         <span class="fline"><i id="flineFill"></i></span>
         <span class="fdot" id="fdot2"><i>2</i>Your goal</span>
       </div>
-      <form id="auditForm" novalidate>
+      <form id="auditForm" action="mailto:info@justfundnow.com?subject=Free%20Funding%20Stack%20Audit%20request" method="post" enctype="text/plain" novalidate>
         <div class="error" id="formError" role="alert"></div>
 
         <div class="fpane on" id="fpane1">
@@ -944,11 +949,12 @@ footer a{color:#c8dadd}
 
       <div class="summary-box" id="summaryBox">
         <h3>Your audit request is ready</h3>
-        <p>Send it on WhatsApp, copy it into an email or text, or just call (305) 697-6679 and read it to us.</p>
+        <p>Email it to <a href="mailto:info@justfundnow.com" style="color:var(--mint);font-weight:800">info@justfundnow.com</a> with one tap, send it on WhatsApp, copy it into a text, or just call (305) 697-6679 and read it to us.</p>
         <label for="summaryText">Summary</label>
         <textarea id="summaryText" aria-label="Audit request summary" readonly></textarea>
         <div class="send-row">
-          <a class="btn btn-mint" id="waLink" href="https://wa.me/13056976679" target="_blank" rel="noopener">Send via WhatsApp</a>
+          <a class="btn btn-mint" id="emailLink" href="mailto:info@justfundnow.com?subject=Free%20Funding%20Stack%20Audit%20request">Email to info@justfundnow.com</a>
+          <a class="btn btn-ghost" id="waLink" href="https://wa.me/13056976679" target="_blank" rel="noopener">Send via WhatsApp</a>
           <button class="btn btn-ghost" type="button" id="copyBtn">Copy summary</button>
           <a class="btn btn-gold" href="tel:+13056976679">Call instead</a>
         </div>
@@ -963,11 +969,11 @@ footer a{color:#c8dadd}
   <div class="wrap">
     <a class="logo" href="#top"><span class="mark" aria-hidden="true">J</span><span>Just&nbsp;<em>Fund</em>&nbsp;Now</span></a>
     <div class="foot-links">
-      <a href="#stack-check">Stack Check</a><a href="#ucc">UCC explained</a><a href="#how">How it works</a><a href="#services">Services</a><a href="#capital">Capital options</a><a href="#faq">FAQ</a><a href="#audit">Request an audit</a><a href="tel:+13056976679">(305) 697-6679</a>
+      <a href="#stack-check">Stack Check</a><a href="#ucc">UCC explained</a><a href="#how">How it works</a><a href="#services">Services</a><a href="#capital">Capital options</a><a href="#faq">FAQ</a><a href="#audit">Request an audit</a><a href="mailto:info@justfundnow.com?subject=Free%20Funding%20Stack%20Audit%20request">info@justfundnow.com</a><a href="tel:+13056976679">(305) 697-6679</a>
     </div>
     <p><strong style="color:#dcebe9">Important disclosures.</strong> Just Fund Now provides business funding-readiness consulting and capital-matching services. Just Fund Now is not a lender, bank, or credit bureau, and does not make loans, extend credit, or make credit decisions. Nothing on this page is an offer of credit or a promise or guarantee of approval, funding, any specific amount, rate, term, or credit-score outcome. Approval, amount, pricing, and terms are decided solely by the lender or funder, subject to their underwriting criteria. Merchant cash advances are purchases of future receivables, not loans, and can be expensive; always compare total payback cost before signing.</p>
     <p>Business-credit building involves opening legitimate reporting vendor accounts in your business's own name and paying them as agreed; results vary, take time, and no score increase is guaranteed. We do not sell rented authorized-user tradelines. UCC records are public filings; filing information shown in any audit reflects public records and documents you provide, and balances, payments, and payoff figures must be verified with your funders. Fees for paid services, if any, are disclosed and agreed in writing before work begins; advance fees for credit-related services are regulated in Florida and other states, and you are encouraged to have your own counsel review any agreement before signing. This page is for general information and is not legal, tax, or accounting advice.</p>
-    <p>Audit requests are now being accepted; service start timing is confirmed individually before any engagement. By contacting us you agree we may respond about your request using the contact details you provide. Do not send sensitive credentials or full account numbers by form, text, or WhatsApp.</p>
+    <p>Audit requests are now being accepted; service start timing is confirmed individually before any engagement. By contacting us you agree we may respond about your request using the contact details you provide. Do not send sensitive credentials or full account numbers by form, email, text, or WhatsApp.</p>
     <p>© 2026 Just Fund Now. All rights reserved.</p>
   </div>
 </footer>
@@ -1323,6 +1329,7 @@ footer a{color:#c8dadd}
   var box = document.getElementById("summaryBox");
   var summaryText = document.getElementById("summaryText");
   var waLink = document.getElementById("waLink");
+  var emailLink = document.getElementById("emailLink");
   var copiedMsg = document.getElementById("copiedMsg");
   function val(id){ var el=document.getElementById(id); return el ? el.value.trim() : ""; }
   function showError(msg){
@@ -1397,12 +1404,16 @@ footer a{color:#c8dadd}
     var text = lines.join("\n");
     summaryText.value = text;
     waLink.href = "https://wa.me/13056976679?text=" + encodeURIComponent(text);
+    if(emailLink){
+      var subject = "Free Funding Stack Audit request" + (val("f-business") ? " \u2014 " + val("f-business") : "");
+      emailLink.href = "mailto:info@justfundnow.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(text);
+    }
     box.classList.add("show");
     box.scrollIntoView({behavior: reduced ? "auto" : "smooth", block:"start"});
   });
 
   document.getElementById("copyBtn").addEventListener("click", function(){
-    var done = function(){ copiedMsg.textContent = "Copied — paste it into WhatsApp, text, or email to (305) 697-6679."; };
+    var done = function(){ copiedMsg.textContent = "Copied \u2014 paste it into an email to info@justfundnow.com, WhatsApp, or a text to (305) 697-6679."; };
     if(navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(summaryText.value).then(done, function(){
         summaryText.select(); document.execCommand("copy"); done();
