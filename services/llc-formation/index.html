@@ -5083,6 +5083,54 @@ details{background:#f0f8ff!important;border:1px solid #cfe4f7!important;color:#0
 input,select,textarea{background:#fff!important;color:#0b2a4a!important;border-color:#bcd9f2!important}
 .stats{background:#eaf4fd!important}
 .mobile-bar{background:rgba(255,255,255,.97)!important;border-top:1px solid #cfe4f7!important}
+
+/* CONTRAST FIX Dec 27 2026 — dark text on light blue/white, site-wide.
+   Earlier dark-theme rules (.hero .lede, .hero .btn-ghost, section#explore,
+   footer a, etc.) out-specified the recolor and left near-white text on light
+   backgrounds. This block is last + !important + higher specificity.
+   Layout/content unchanged; red action buttons keep white text. */
+:root{--ink:#0b2a4a;--muted:#334e68;--faint:#47617d}
+body{background:#fff!important;color:#0b2a4a!important}
+/* light backgrounds everywhere */
+body .hero,body .page-head{background:radial-gradient(900px 520px at 72% 0%,rgba(56,189,248,.35) 0%,rgba(56,189,248,0) 58%),linear-gradient(180deg,#eaf4fd 0%,#ffffff 85%)!important;color:#0b2a4a!important}
+body section,body section[id]:not([style]):not(.quiz-sec):not(.form-sec){background:#ffffff!important;color:#0b2a4a!important}
+body section[style],body section#explore,body .final-cta-sec{background:#eaf4fd!important;color:#0b2a4a!important}
+body .final-cta{background:linear-gradient(150deg,#dff0fd,#eaf4fd)!important;color:#0b2a4a!important;border:1px solid #bcd9f2!important}
+body footer{background:#eaf4fd!important;color:#334e68!important}
+body .card,body .quiz-card,body .stack-card,body .trust-item,body .hub-card,body section#explore .hub-card,body .tabpanel,body .filing-doc,body .offer,body .qopt{background:#ffffff!important;color:#0b2a4a!important;border-color:#cfe4f7!important}
+body .hero-note,body .stats,body .hero .stats,body details,body .readout{background:#f0f8ff!important;color:#334e68!important;border-color:#bcd9f2!important}
+body .tab{background:#fff!important;color:#0b2a4a!important;border-color:#bcd9f2!important}
+/* dark text everywhere on light */
+body .hero *,body .page-head *,body section *,body footer *,body .final-cta *,body header.site *{color:#0b2a4a!important}
+body .hero p,body .page-head p,body section p,body section li,body section dd,body section small,body footer p,body footer li,body .lede,body .hero .lede,body .page-lede,body .sec-lede,body section#explore .sec-lede,body .hero-note,body .hero-proof,body .card p,body .card ul,body .trust-item p,body .hub-card p,body section#explore .hub-card p,body .final-cta p,body .foot-cols a,body .foot-sitemap a,body .foot-contact,body .stat span,body .hero .stat span,body .illustrative,body .gauge-num span,body .big-call small{color:#334e68!important}
+body h1,body h2,body h3,body h4,body strong,body b,body .hero .lede strong,body .hero-note strong,body .readout p strong,body footer strong,body .logo,body footer .logo,body .foot-cols h3,body footer h3,body .gauge-num,body .gauge-num b,body .stat b,body .hero .stat b,body .hub-card h3,body section#explore .hub-card h3,body section#explore h2.sec,body .crumb,body .crumb a,body .qback,body .qback:hover{color:#0b2a4a!important}
+body .readout .big{background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important;color:#0b2a4a!important}
+body a{color:#075985!important}
+body .nav nav a,body header.site nav a{color:#0b2a4a!important}
+body .nav nav a:hover,body .foot-links a:hover{background:#e0f2fe!important;color:#0b2a4a!important}
+body footer a{color:#075985!important}
+/* accents readable on light */
+body .kicker,body section[id] .kicker,body .hub-go,body .hub-num{color:#9a3412!important}
+body .hero h1 .hl,body .hero h1 em,body .page-title em,body h2.sec em,body .logo em{color:#c2410c!important;-webkit-text-fill-color:#c2410c!important}
+body .pill,body .hero .pill{background:#e0f2fe!important;color:#9a3412!important;border-color:#f59e0b!important}
+body .tag-recent{background:#e0f2fe!important;color:#075985!important}
+body .tag-window{background:#dcfce7!important;color:#166534!important}
+body .live-tag{background:#ffedd5!important;color:#9a3412!important;border-color:#fdba74!important}
+body .offer .price.free,body .offer .price.quote{color:#9a3412!important}
+/* secondary / ghost buttons: dark on white */
+body .btn-ghost,body .hero .btn-ghost,body .dark-ghost,body .big-call,body .hero-links a{background:#ffffff!important;color:#075985!important;border:1.5px solid #38bdf8!important;box-shadow:none!important;text-shadow:none!important}
+body .btn-ghost:hover,body .hero .btn-ghost:hover,body .big-call:hover{background:#e0f2fe!important;color:#0b2a4a!important;border-color:#0284c7!important}
+body .tl-filter{background:#fff!important;color:#0b2a4a!important;border-color:#bcd9f2!important}
+/* red action buttons: white text (exception) */
+body .btn-mint,body .btn-gold,body .float-cta,body .mobile-bar .btn-mint,body button.btn,body form .btn,body .nav .call,body .lang button.on,body .lang-pill button.on{background:linear-gradient(180deg,#fca5a5 0%,#ef4444 22%,#dc2626 55%,#991b1b 100%)!important;color:#ffffff!important;border:1px solid #991b1b!important;text-shadow:0 1px 2px rgba(0,0,0,.3)!important}
+body .btn-mint *,body .btn-gold *,body .float-cta *,body button.btn *,body .nav .call *{color:#ffffff!important}
+/* navy components: white text (exception) */
+body .logo .mark,body .stack-head,body .stack-head *,body .score-row,body .score-row *,body .tl-card.private,body .tl-card.private *,body .tl-range .tl-range-top,body .tl-range .tl-range-top *,body .tab[aria-selected="true"],body .tl-filter[aria-pressed="true"],body .offer .flag,body .trust-item .tic,body section#who .icon,body .fdot.done i,body .fdot.on i,body .skip{background-color:#0b2a4a!important;color:#ffffff!important}
+body .score-row,body .tl-card.private{background:#0b2a4a!important}
+body .filing-doc::before{background:#0b2a4a!important;color:#ffffff!important}
+body .fdot.on{color:#0b2a4a!important}
+body input,body select,body textarea{background:#fff!important;color:#0b2a4a!important;border-color:#bcd9f2!important}
+body input::placeholder,body textarea::placeholder{color:#47617d!important;opacity:1!important}
 </style>
 </body>
 </html>
