@@ -2074,5 +2074,142 @@ details summary{border-radius:8px}
   first = false;
 })();
 </script>
+<style>
+/* ===== Mobile polish (2026-12-26) — phones only, desktop untouched ===== */
+@media(max-width:760px){
+  html{scroll-padding-top:112px;-webkit-text-size-adjust:100%}
+  body{font-size:16px;line-height:1.6;-webkit-tap-highlight-color:rgba(10,22,40,.08)}
+  .wrap{padding:0 18px}
+
+  /* header: logo + audit button on one row, nav as a tab strip below */
+  header.site{box-shadow:0 6px 24px rgba(10,22,40,.08)}
+  header.site .nav{position:relative;display:block;min-height:0;padding:10px 18px 0}
+  .logo{font-size:1.14rem;gap:9px;padding:2px 0 10px}
+  .logo .mark{width:32px;height:32px;border-radius:5px}
+  .nav nav{width:auto;margin:0 -18px;padding:0 8px;display:flex;gap:2px;border-top:1px solid var(--line)}
+  .nav nav a{display:flex!important;flex:1 1 0;min-width:0;align-items:center;justify-content:center;min-height:46px;padding:8px 1px;font-size:.87rem;border-radius:0;white-space:nowrap}
+  .nav nav a[aria-current="page"]{background:var(--bg2);box-shadow:inset 0 -3px 0 var(--gold)}
+  .nav .call{position:absolute;top:8px;right:18px;margin:0;min-height:38px;padding:9px 15px;font-size:.87rem;border-radius:6px}
+  .nav .call2{display:none!important}
+
+  /* hero */
+  .hero{padding-top:134px!important}
+  .hero-grid{gap:34px;padding-bottom:44px}
+  .pill{display:flex;align-items:flex-start;gap:10px;font-size:.72rem;letter-spacing:.09em;line-height:1.5}
+  .pill i{margin-top:7px;flex:none}
+  h1{font-size:2.52rem;line-height:1.08;margin:18px 0 16px}
+  h1 .hl{white-space:nowrap}
+  .lede{font-size:1.02rem;line-height:1.62;margin-bottom:24px}
+  .cta-row{flex-direction:column;gap:11px}
+  .cta-row .btn{width:100%;min-height:56px;padding:14px 16px;font-size:.97rem}
+  .hero-note{margin-top:20px;padding-top:16px;font-size:.88rem}
+  .hero-proof{display:grid;gap:11px;margin-top:22px;padding-top:18px;font-size:.9rem}
+  .stack-card{border-radius:10px}
+  .score-row{flex-direction:row;text-align:left;gap:16px;padding:16px}
+  .gauge{width:82px;height:82px}
+  .gauge svg{width:82px;height:82px}
+  .gauge-num b{font-size:1.45rem}
+  .score-row p{font-size:.88rem}
+  .stats{margin:0 18px}
+  .stat{padding:18px 14px}
+  .stat b{font-size:1.65rem}
+  .stat span{font-size:.8rem;margin-top:6px;line-height:1.45}
+
+  /* sections & cards */
+  section{padding:48px 0}
+  .page-head{padding:134px 0 36px!important}
+  body.paged #tradelines,body.paged #audit{padding-top:134px}
+  .page-head + section,.page-head + style + section{padding-top:44px}
+  .page-title{font-size:2.05rem}
+  .page-lede{font-size:1rem}
+  .kicker{font-size:.72rem;margin-bottom:11px}
+  h2.sec{font-size:1.86rem;line-height:1.16;margin-bottom:13px}
+  .sec-lede{font-size:1rem;margin-bottom:28px}
+  .grid{gap:12px}
+  .card{padding:20px}
+  .card h3{font-size:1.13rem}
+  .card p,.card ul{font-size:.95rem}
+  .card .icon{width:40px;height:40px;margin-bottom:13px}
+  .hub-num{margin-bottom:9px}
+  .hub-go{margin-top:14px}
+  .btn{min-height:52px}
+
+  /* quiz */
+  .quiz-card{padding:22px 16px;border-radius:10px}
+  .quiz-top .qtime{font-size:.78rem}
+  .qbar{margin-bottom:22px}
+  .qopts{gap:10px}
+  .qopt{padding:14px;min-height:58px;border-radius:8px}
+  .quiz-foot{align-items:flex-start}
+  .quiz-note{font-size:.76rem;max-width:62%}
+  .qresult .cta-row .btn{width:100%}
+
+  /* learn */
+  .filing-doc{padding:24px 18px 10px}
+  .age-box{padding:18px}
+  .age-read b{font-size:1.9rem}
+  .signal{padding:20px}
+  .dont{padding:20px}
+  .trust-band{padding:20px;gap:14px}
+  .trust-band .shield{width:44px;height:44px;border-radius:8px}
+  summary{padding:16px 18px;font-size:1rem;min-height:52px}
+  details .a{padding:0 18px 18px}
+
+  /* services */
+  .timeline{gap:0}
+  .timeline::before{display:block;top:8px;bottom:8px;left:20px;right:auto;width:1px;height:auto;background:var(--line2);opacity:1}
+  .tstep{padding:0 0 26px 58px}
+  .tstep:last-child{padding-bottom:2px}
+  .tstep .tnum{position:absolute;left:0;top:0;width:41px;height:41px;margin:0;font-size:.92rem;box-shadow:0 0 0 5px var(--bg2)}
+  .tstep .twhen{margin-top:11px}
+  .checklist li{padding:14px 0}
+  .explorer{padding:20px 16px}
+  .readout{flex-direction:row;text-align:left;gap:16px;padding:16px}
+  .readout .big{font-size:2.3rem}
+  .offer .price{padding-right:88px}
+  .tabs{display:grid;grid-template-columns:repeat(3,1fr);width:100%}
+  .tab{flex:none;min-height:48px;padding:10px 4px;font-size:.84rem;line-height:1.25;border-bottom:1px solid var(--line)}
+  .tabpanel{padding:22px 18px;gap:24px}
+  .tabpanel h3{font-size:1.32rem}
+
+  /* tradelines */
+  .tl-filters{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .tl-filter{min-height:48px;padding:10px 8px;font-size:.87rem}
+  .tl-filter:first-child{grid-column:1/-1}
+  .tl-price b{font-size:1.8rem}
+  .tl-step{padding:20px}
+  .tl-note{padding:20px 18px}
+
+  /* audit form */
+  .form-grid{gap:28px}
+  .side-list{gap:14px;margin:22px 0}
+  .big-call{display:flex;width:100%;box-sizing:border-box;padding:14px 16px}
+  .form-card{padding:22px 16px;border-radius:10px}
+  .fsteps{gap:8px;margin-bottom:22px}
+  .fdot{font-size:.8rem;gap:7px}
+  .fdot i{width:27px;height:27px}
+  .fnav{flex-direction:column;gap:10px}
+  .fnav .btn{width:100%;flex:none!important}
+  .send-row{flex-direction:column}
+  .send-row .btn{width:100%;flex:none}
+  input[type=text],input[type=tel],input[type=email],select,textarea{font-size:16px;min-height:52px}
+
+  /* footer + sticky bar */
+  footer{padding:40px 0 calc(40px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .foot-links{display:grid;grid-template-columns:1fr 1fr;gap:2px 18px;margin:16px 0 22px}
+  .foot-links a{padding:7px 0;font-size:.88rem}
+  footer p{font-size:.82rem;line-height:1.6}
+  .mobile-bar{gap:10px;padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));box-shadow:0 -8px 28px rgba(10,22,40,.12)}
+  .mobile-bar .btn{min-height:52px;border-radius:8px;font-size:.96rem}
+}
+@media(max-width:380px){
+  .logo{font-size:1.05rem}
+  .nav .call{padding:8px 11px;font-size:.82rem}
+  .nav nav a{font-size:.8rem}
+  h1{font-size:2.3rem}
+  h2.sec{font-size:1.72rem}
+  .page-title{font-size:1.88rem}
+}
+</style>
 </body>
 </html>
