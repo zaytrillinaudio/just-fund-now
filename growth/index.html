@@ -4080,6 +4080,59 @@ footer strong{color:#fff!important}
 </div></section>
 <!-- SIGN IN / PRIVACY / TERMS -->
 <div class="page-head" data-page="sign-in" id="sign-in"><div class="wrap"><p class="crumb"><a href="#home">Home</a> / Client login</p><h1 class="page-title">Client <em>portal</em></h1><p class="page-lede">Sign in to track your Funding Stack Audit, document checklist, and messages with your desk. New client? Create your free account in a minute.</p><div class="cta-row" style="margin-top:24px"><a class="btn btn-mint" href="https://justfundnow-portal.boomin6.workers.dev/login">Sign in to portal</a><a class="btn btn-ghost" href="https://justfundnow-portal.boomin6.workers.dev/signup">Create account</a><a class="btn btn-ghost" href="tel:+13056976679">Call (305) 697-6679</a></div><p class="sec-lede" style="margin-top:18px">Never send an SSN, bank login, full account number, seed phrase, or password by email or WhatsApp.</p></div></div></section>
+<!-- AUDIT PAGE (created Dec 26 2026: every #audit button lands here) -->
+<div class="page-head" data-page="audit" id="audit"><div class="wrap"><p class="crumb"><a href="#home">Home</a> / Free Funding Stack Audit</p><h1 class="page-title">Request your free <em>Funding Stack Audit</em></h1><p class="page-lede">Two minutes, no credit pull. We map the UCC/MCA filings against your business, total your payment burden, score what an underwriter will actually see, and send a written next-step plan — including “wait” when that is the right answer.</p></div></div>
+<section data-page="audit"><div class="wrap">
+<div class="grid g3" style="margin-bottom:28px">
+<article class="card"><h3>1 · We map your stack</h3><p>Every UCC filing and advance we can find against your business name, with renewal windows estimated so you never stack in a panic.</p></article>
+<article class="card"><h3>2 · We total the burden</h3><p>Daily/weekly debits against your real revenue, so you see the payment load the way an underwriter sees it.</p></article>
+<article class="card"><h3>3 · You get a written plan</h3><p>Readiness score, the gaps to fix first, and the order to fix them in — before you apply anywhere again. No approval, funding, pricing, or score outcome is ever guaranteed.</p></article>
+</div>
+<div class="quiz-card" style="max-width:760px;margin:0 auto">
+<h2 class="sec" style="font-size:1.6rem;margin-bottom:6px">Start your audit</h2>
+<p class="sec-lede" style="margin-bottom:20px">Fastest: create your free portal account and submit the intake there — you can track status and message your desk. Or fill this in and it opens an email to <a href="mailto:info@justfundnow.com">info@justfundnow.com</a> with your answers pre-written. Nothing is sent until you press send in your mail app.</p>
+<form id="auditForm" novalidate>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+<label>Your name<input name="name" required autocomplete="name" style="display:block;width:100%;margin-top:6px;padding:12px;border:1px solid #d8d2c2;border-radius:10px;font:inherit"></label>
+<label>Business name<input name="business" required autocomplete="organization" style="display:block;width:100%;margin-top:6px;padding:12px;border:1px solid #d8d2c2;border-radius:10px;font:inherit"></label>
+<label>Email<input name="email" type="email" required autocomplete="email" style="display:block;width:100%;margin-top:6px;padding:12px;border:1px solid #d8d2c2;border-radius:10px;font:inherit"></label>
+<label>Phone<input name="phone" type="tel" autocomplete="tel" style="display:block;width:100%;margin-top:6px;padding:12px;border:1px solid #d8d2c2;border-radius:10px;font:inherit"></label>
+<label>Monthly revenue<select name="revenue" style="display:block;width:100%;margin-top:6px;padding:12px;border:1px solid #d8d2c2;border-radius:10px;font:inherit"><option>Under $10k</option><option>$10k–$25k</option><option>$25k–$50k</option><option>$50k–$100k</option><option>$100k–$250k</option><option>Over $250k</option></select></label>
+<label>Current financing<select name="financing" style="display:block;width:100%;margin-top:6px;padding:12px;border:1px solid #d8d2c2;border-radius:10px;font:inherit"><option>None right now</option><option>One MCA / advance</option><option>Two or more MCAs (stacked)</option><option>Mix of several</option><option>Bank / SBA loan</option></select></label>
+</div>
+<label style="display:block;margin-top:14px">What are you trying to do?<textarea name="goal" rows="3" placeholder="Example: refinance two advances into one payment, build business credit, get ready for a line of credit…" style="display:block;width:100%;margin-top:6px;padding:12px;border:1px solid #d8d2c2;border-radius:10px;font:inherit"></textarea></label>
+<p id="auditErr" style="color:#b91c1c;font-weight:600;display:none;margin:12px 0 0">Please add your name, business name, and a valid email so we can reply.</p>
+<div class="cta-row" style="margin-top:22px">
+<button class="btn btn-mint" type="submit">Email my audit request →</button>
+<a class="btn btn-ghost" href="https://justfundnow-portal.boomin6.workers.dev/signup">Create portal account instead</a>
+<a class="btn btn-ghost" href="tel:+13056976679">Call (305) 697-6679</a>
+</div>
+<p class="sec-lede" style="margin-top:16px;font-size:.92rem">Never send an SSN, bank login, full account number, seed phrase, or password by email or WhatsApp — we will never ask you to. Just Fund Now is not a lender and never guarantees approval, funding, pricing, or score increases.</p>
+</form>
+</div>
+</div></section>
+<script>
+(function(){var f=document.getElementById('auditForm');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(f);var name=(d.get('name')||'').trim(),biz=(d.get('business')||'').trim(),email=(d.get('email')||'').trim();var err=document.getElementById('auditErr');if(!name||!biz||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){err.style.display='block';return;}err.style.display='none';var body=['Hi Just Fund Now — please run my free Funding Stack Audit.','','Name: '+name,'Business: '+biz,'Email: '+email,'Phone: '+((d.get('phone')||'').trim()||'—'),'Monthly revenue: '+d.get('revenue'),'Current financing: '+d.get('financing'),'Goal: '+((d.get('goal')||'').trim()||'—'),'','I understand no approval, funding, pricing, or score outcome is guaranteed.'].join('\n');location.href='mailto:info@justfundnow.com?subject='+encodeURIComponent('Free Funding Stack Audit request — '+biz)+'&body='+encodeURIComponent(body);});})();
+</script>
+<!-- PRIVACY PAGE -->
+<div class="page-head" data-page="privacy" id="privacy"><div class="wrap"><p class="crumb"><a href="#home">Home</a> / Privacy</p><h1 class="page-title">Privacy, <em>in plain English</em></h1><p class="page-lede">What we collect, why, and what we never do with it.</p></div></div>
+<section data-page="privacy"><div class="wrap" style="max-width:820px">
+<h2 class="sec" style="font-size:1.5rem">What we collect</h2><p class="sec-lede">Only what you send us: your name, business name, email, phone, and the business details you choose to share for an audit or service inquiry. If you create a client portal account, we store your login email, a securely hashed password (never the password itself), your audit intake, document checklist status, and messages with your desk.</p>
+<h2 class="sec" style="font-size:1.5rem;margin-top:28px">Why we use it</h2><p class="sec-lede">To run your Funding Stack Audit, reply to your inquiry, prepare lender-ready packages you ask for, and — only with your go-ahead — introduce you to partner providers for services you request. Partner availability, pricing, and terms are confirmed in writing by the provider before you commit.</p>
+<h2 class="sec" style="font-size:1.5rem;margin-top:28px">What we never do</h2><p class="sec-lede">We do not sell your personal information. We never ask for your SSN, bank login, full account number, seed phrase, or password by email, text, or WhatsApp — if anyone claiming to be us does, it is not us; call (305) 697-6679.</p>
+<h2 class="sec" style="font-size:1.5rem;margin-top:28px">Your choices</h2><p class="sec-lede">Email <a href="mailto:info@justfundnow.com">info@justfundnow.com</a> any time to see, correct, or delete the information we hold about you, or to stop hearing from us. By contacting us you agree we may respond about your request using the contact details you provide.</p>
+<div class="cta-row" style="margin-top:26px"><a class="btn btn-mint" href="#audit">Request my free audit →</a><a class="btn btn-ghost" href="#terms">Read the terms</a></div>
+</div></section>
+<!-- TERMS PAGE -->
+<div class="page-head" data-page="terms" id="terms"><div class="wrap"><p class="crumb"><a href="#home">Home</a> / Terms</p><h1 class="page-title">Terms, <em>straight up</em></h1><p class="page-lede">The ground rules before we work together — no fine-print surprises.</p></div></div>
+<section data-page="terms"><div class="wrap" style="max-width:820px">
+<h2 class="sec" style="font-size:1.5rem">What Just Fund Now is — and is not</h2><p class="sec-lede">Just Fund Now provides business funding-readiness consulting and capital-matching services. Just Fund Now is not a lender, bank, insurer, insurance agent, or credit bureau, and does not make loans, extend credit, or make credit decisions. Formation, registered agent, EIN/compliance, virtual address, licenses, ITIN, payment processing, POS, equipment, factoring, bookkeeping, payroll, banking, software, phone/AI receptionist, trademark, insurance, and energy services are provided through our partner network as broker, referrer, or reseller; partner applications are pending in some categories.</p>
+<h2 class="sec" style="font-size:1.5rem;margin-top:28px">No guaranteed outcomes</h2><p class="sec-lede">Nothing on this site is an offer of credit or a promise or guarantee of approval, funding, any specific amount, rate, term, or credit-score outcome. Approval, amount, pricing, and terms are decided solely by the lender, funder, or provider, subject to their underwriting criteria. Merchant cash advances are purchases of future receivables, not loans. Authorized-user tradelines are brokered from third-party supplier inventory; you receive no card and no spending access, and exact card, price, deadline, and reporting window are confirmed in writing before payment.</p>
+<h2 class="sec" style="font-size:1.5rem;margin-top:28px">Pricing in writing first</h2><p class="sec-lede">The Funding Stack Audit is free. Any paid engagement, partner service, or tradeline placement is scoped and priced in writing before you commit or pay — if it is not in writing, it is not agreed.</p>
+<h2 class="sec" style="font-size:1.5rem;margin-top:28px">Your responsibilities</h2><p class="sec-lede">Give us accurate business information, and never send an SSN, bank login, full account number, seed phrase, or password by form, email, text, or WhatsApp. Audit requests are accepted now; service start timing is confirmed individually before any engagement.</p>
+<h2 class="sec" style="font-size:1.5rem;margin-top:28px">Questions</h2><p class="sec-lede">Email <a href="mailto:info@justfundnow.com">info@justfundnow.com</a> or call <a href="tel:+13056976679">(305) 697-6679</a>. See also our <a href="#privacy">privacy page</a> and <a href="#trust">trust standards</a>.</p>
+<div class="cta-row" style="margin-top:26px"><a class="btn btn-mint" href="#audit">Request my free audit →</a><a class="btn btn-ghost" href="#services">Browse services</a></div>
+</div></section>
 </main>
 
 <footer>
