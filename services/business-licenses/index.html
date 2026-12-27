@@ -4926,6 +4926,17 @@ footer a{color:#94a3b8!important;font-weight:400}
 footer h3{color:#e2e8f0}
 .float-cta{display:none!important}
 .sec-lede{font-weight:400}
+/* header squeeze fix Dec 26 2026: no wrapping, no stretched pills */
+header.site .nav{flex-wrap:nowrap;gap:12px;min-height:68px}
+header.site .logo{flex:none;white-space:nowrap}
+header.site .nav nav{flex-wrap:nowrap;gap:2px;min-width:0}
+header.site .nav nav a{white-space:nowrap;flex:none;font-size:.92rem;line-height:1.2;padding:9px 10px}
+header.site .lang-pill{flex:none;align-items:center;margin:0 2px}
+header.site .lang-pill button{flex:none;height:32px;min-width:38px;padding:0 10px;font-size:.85rem;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+header.site .login-link{white-space:nowrap}
+header.site .nav .call{flex:none;white-space:nowrap;height:42px;display:inline-flex;align-items:center;justify-content:center;padding:0 20px;font-size:.92rem;line-height:1}
+@media(max-width:1240px){header.site .nav nav a{padding:9px 7px;font-size:.87rem}header.site .logo{font-size:1.16rem}header.site .nav .call{padding:0 16px}}
+@media(max-width:1120px){header.site .burger{display:block}header.site .nav nav{display:none;position:absolute;top:68px;left:0;right:0;background:#fbf9f5;flex-direction:column;align-items:stretch;padding:14px 20px 20px;border-bottom:1px solid #e7e0d2}header.site .nav nav.open{display:flex}header.site .nav{position:relative}header.site .nav nav a{padding:12px 10px;font-size:1rem}header.site .lang-pill{margin:8px 10px}header.site .nav .call{margin:10px 10px 0;height:48px}}
 </style>
 </body>
 </html>
